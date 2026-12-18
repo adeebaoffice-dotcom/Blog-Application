@@ -1,5 +1,5 @@
 
-const API = "http://localhost:8080/api/posts";
+const API = "https://blog-backend-myu7.onrender.com/api/posts";
 
 let editingId = null;
 
@@ -34,55 +34,61 @@ function closeForm() {
 function getBlogs() {
 
     fetch(API)
-    .then(response => {
 
-        if (!response.ok) {
-            throw new Error("Unable to fetch blogs");
-        }
+        .then(response => {
 
-        return response.json();
+            if (!response.ok) {
+                throw new Error("Unable to fetch blogs");
+            }
 
-    })
-    .then(data => {
+            return response.json();
 
-        let output = "";
+        })
 
-        if (data.length === 0) {
-            output = "<p>No blogs available.</p>";
-        }
+        .then(data => {
 
-        data.forEach(blog => {
+            let output = "";
 
-            output += `
-                <div class="blog-card">
+            if (data.length === 0) {
+                output = "<p>No blogs available.</p>";
+            }
 
-                    <h2>${blog.title}</h2>
+            data.forEach(blog => {
 
-                    <p>${blog.content}</p>
+                output += `
+                    <div class="blog-card">
 
-                    <h4>Author: ${blog.author}</h4>
+                        <h2>${blog.title}</h2>
 
-                    <button onclick="editBlog(${blog.id})">
-                        Edit
-                    </button>
+                        <p>${blog.content}</p>
 
-                    <button onclick="deleteBlog(${blog.id})">
-                        Delete
-                    </button>
+                        <h4>Author: ${blog.author}</h4>
 
-                </div>
-            `;
+                        <button onclick="editBlog(${blog.id})">
+                            Edit
+                        </button>
+
+                        <button onclick="deleteBlog(${blog.id})">
+                            Delete
+                        </button>
+
+                    </div>
+                `;
+
+            });
+
+            document.getElementById("blogs").innerHTML = output;
+
+        })
+
+        .catch(error => {
+
+            console.log("Error:", error);
+
+            document.getElementById("blogs").innerHTML =
+                "<p>Unable to load blogs. Check backend connection.</p>";
 
         });
-
-        document.getElementById("blogs").innerHTML = output;
-
-    })
-    .catch(error => {
-        console.log("Error:", error);
-        document.getElementById("blogs").innerHTML =
-            "<p>Unable to load blogs. Check backend connection.</p>";
-    });
 }
 
 
@@ -130,47 +136,47 @@ function saveBlog() {
 
     })
 
-    .then(response => {
+        .then(response => {
 
-        if (!response.ok) {
-            throw new Error("Unable to save blog");
-        }
+            if (!response.ok) {
+                throw new Error("Unable to save blog");
+            }
 
-        return response.json();
+            return response.json();
 
-    })
+        })
 
-    .then(data => {
+        .then(data => {
 
-        if (editingId === null) {
+            if (editingId === null) {
 
-            alert("Blog created successfully!");
+                alert("Blog created successfully!");
 
-        } else {
+            } else {
 
-            alert("Blog updated successfully!");
+                alert("Blog updated successfully!");
 
-        }
+            }
 
-        editingId = null;
+            editingId = null;
 
-        document.getElementById("title").value = "";
-        document.getElementById("author").value = "";
-        document.getElementById("content").value = "";
+            document.getElementById("title").value = "";
+            document.getElementById("author").value = "";
+            document.getElementById("content").value = "";
 
-        document.getElementById("blogForm").style.display = "none";
+            document.getElementById("blogForm").style.display = "none";
 
-        getBlogs();
+            getBlogs();
 
-    })
+        })
 
-    .catch(error => {
+        .catch(error => {
 
-        console.log(error);
+            console.log(error);
 
-        alert(error.message);
+            alert(error.message);
 
-    });
+        });
 
 }
 
@@ -180,41 +186,41 @@ function editBlog(id) {
 
     fetch(API + "/" + id)
 
-    .then(response => {
+        .then(response => {
 
-        if (!response.ok) {
-            throw new Error("Blog not found");
-        }
+            if (!response.ok) {
+                throw new Error("Blog not found");
+            }
 
-        return response.json();
+            return response.json();
 
-    })
+        })
 
-    .then(blog => {
+        .then(blog => {
 
-        editingId = id;
+            editingId = id;
 
-        document.getElementById("title").value = blog.title;
+            document.getElementById("title").value = blog.title;
 
-        document.getElementById("author").value = blog.author;
+            document.getElementById("author").value = blog.author;
 
-        document.getElementById("content").value = blog.content;
+            document.getElementById("content").value = blog.content;
 
-        document.getElementById("formHeading").innerText = "Edit Blog";
+            document.getElementById("formHeading").innerText = "Edit Blog";
 
-        document.getElementById("submitBtn").innerText = "Update Blog";
+            document.getElementById("submitBtn").innerText = "Update Blog";
 
-        document.getElementById("blogForm").style.display = "block";
+            document.getElementById("blogForm").style.display = "block";
 
-    })
+        })
 
-    .catch(error => {
+        .catch(error => {
 
-        console.log(error);
+            console.log(error);
 
-        alert(error.message);
+            alert(error.message);
 
-    });
+        });
 
 }
 
@@ -232,25 +238,25 @@ function deleteBlog(id) {
 
         })
 
-        .then(response => {
+            .then(response => {
 
-            if (!response.ok) {
-                throw new Error("Unable to delete blog");
-            }
+                if (!response.ok) {
+                    throw new Error("Unable to delete blog");
+                }
 
-            alert("Blog deleted successfully!");
+                alert("Blog deleted successfully!");
 
-            getBlogs();
+                getBlogs();
 
-        })
+            })
 
-        .catch(error => {
+            .catch(error => {
 
-            console.log(error);
+                console.log(error);
 
-            alert(error.message);
+                alert(error.message);
 
-        });
+            });
 
     }
 
